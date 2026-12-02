@@ -648,9 +648,10 @@ a list of files to search through."
                                    #:exec-fun 'exec-system
                                    #:extra-modules '())))))
    (list
-    (list #:utility "shut"   #:params "sudo shutdown")
-    ;; scm-bin/reboot overshadows the real reboot in the $PATH
-    (list #:utility "reboot" #:params "sudo /run/current-system/profile/sbin/reboot")
+    ;; Use different names to avoid overshadowing the utilities present in the
+    ;; /run/current-system/profile/
+    (list #:utility "shut"  #:params "sudo shutdown")
+    (list #:utility "rboot" #:params "sudo reboot")
     )))
 (testsymb 'sudo-cli-utils-files)
 
