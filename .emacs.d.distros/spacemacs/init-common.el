@@ -1209,7 +1209,7 @@ It should only modify the values of Spacemacs settings."
 
   (setq
    sp-home-dir            (concat (getenv "XDG_DATA_HOME") "/spacemacs/"
-                                   my-spacemacs-profile)
+                                  my-spacemacs-profile)
    sp-snippets-dir        (concat sp-home-dir "/snippets")
    sp-custom-settings-dir (concat sp-home-dir "/.cache")
    sp-layouts-dir         (concat sp-home-dir "/.cache/layouts")
@@ -2510,8 +2510,9 @@ an ellipsis at a cut-off end. The tabs are separated by vertical lines."
     "oc"  #'tw-cider-clear-compilation-highlights
     ;; "oc"  #'org-roam-capture
     ;; "of"  #'tw-switch-to-repl-start-figwheel
-    "oed" #'tw-find-dotf-spacemacs-develop
+    "oea" #'tw-find-patches-to-apply
     "oec" #'tw-find-ai-conversation
+    "oed" #'tw-find-dotf-spacemacs-develop
     "ogg" #'google-this
     "ogr" #'google-this-region
     "oh"  #'tw-find-home-config.scm
