@@ -83,6 +83,30 @@
    "\n"
    ))
 (testsymb 'bashrc-additions)
+(define bash-profile-content
+  (str
+   "\n" "export HISTFILE=$XDG_CACHE_HOME/.bash_history"
+   ;; %H:%M:%S can be abbreviated by %T
+   "\n" "export HISTTIMEFORMAT=\"[%Y-%m-%d %H:%M:%S] \""
+   ;; "\n" "GUIX_PROFILE=$HOME/.guix-profile"
+   ;; "\n" "source \"$GUIX_PROFILE/etc/profile\""
+   "\n"
+   ;; enable all profiles on login
+   "\n" "export GUIX_EXTRA_PROFILES=$HOME/.guix-extra-profiles"
+   "\n" "for i in $GUIX_EXTRA_PROFILES/*; do"
+   "\n" "  profile=$i/$(basename \"$i\")"
+   "\n" "  if [ -f \"$profile\"/etc/profile ]; then"
+   "\n" "    GUIX_PROFILE=\"$profile\""
+   ;; Noninteractive SSH shells can also read .bash_profile.
+   "\n" "    if [[ $- == *i* ]]; then"
+   "\n" "      printf 'Sourcing Guix profile: %s ...\\n' \"$profile\" >&2"
+   "\n" "    fi"
+   "\n" "    source \"$GUIX_PROFILE\"/etc/profile"
+   "\n" "    { retval=\"$?\"; set +o xtrace; } 2>/dev/null"
+   "\n" "  fi"
+   "\n" "  unset profile"
+   "\n" "done"
+   ))
 
 (def-public (non-env-var-services-base)
   ;; (format #t "~a Starting…\n" f)
@@ -145,28 +169,7 @@
       ;; List of file-like objects, which will be ADDED(!) to .bash_profile
       (bash-profile
        (list
-        (bash-config-file
-         "bash-profile"
-         (str
-          "\n" "export HISTFILE=$XDG_CACHE_HOME/.bash_history"
-          ;; %H:%M:%S can be abbreviated by %T
-          "\n" "export HISTTIMEFORMAT=\"[%Y-%m-%d %H:%M:%S] \""
-          ;; "\n" "GUIX_PROFILE=$HOME/.guix-profile"
-          ;; "\n" "source \"$GUIX_PROFILE/etc/profile\""
-          "\n"
-          ;; enable all profiles on login
-          "\n" "export GUIX_EXTRA_PROFILES=$HOME/.guix-extra-profiles"
-          "\n" "for i in $GUIX_EXTRA_PROFILES/*; do"
-          "\n" "  profile=$i/$(basename \"$i\")"
-          "\n" "  if [ -f \"$profile\"/etc/profile ]; then"
-          "\n" "    GUIX_PROFILE=\"$profile\""
-          "\n" "    printf 'Sourcing Guix profile: %s ...\\n' \"$profile\" >&2"
-          "\n" "    source \"$GUIX_PROFILE\"/etc/profile"
-          "\n" "    { retval=\"$?\"; set +o xtrace; } 2>/dev/null"
-          "\n" "  fi"
-          "\n" "  unset profile"
-          "\n" "done"
-          ))
+        (bash-config-file "bash-profile" bash-profile-content)
         ;; (local-file ".bashrc" "bash_profile") should work too
         ;; (local-file
         ;;  (user-dotf "/.bash_profile_additions")
