@@ -4,7 +4,6 @@
   #:use-module ((bost common monad) #:select (guix-shell-command-failure))
   #:use-module (guix monads)
   #:use-module (ice-9 format)
-  #:use-module (ice-9 getopt-long)
   #:use-module (ice-9 match)
   #:use-module (ice-9 popen)
   #:use-module (ice-9 regex)
@@ -12,15 +11,20 @@
   #:use-module (srfi srfi-1)
   #:use-module (srfi srfi-8)
   #:use-module (srfi srfi-13)
+  #:use-module (srfi srfi-37)
   )
 
 (define (fail message . args)
   (apply die (str msgerr " guix-reconf: " message) args))
 
 (define (run command . args)
-  (guix-shell-command-failure
-   command
-   (apply exec-system* #:verbose #t #:split-whitespace #f command args)))
+  (let ((argv (cons command args)))
+    (guix-shell-command-failure
+     command
+     ;; exec-system* intercepts this argument as its own dry-run switch.
+     (if (contains--gx-dry-run? args)
+         (apply system* (dbg-exec argv))
+         (apply exec-system* #:verbose #t #:split-whitespace #f argv)))))
 
 (define pending-system " ;; Pending system reconfigure")
 
@@ -135,26 +139,92 @@
               (unless (port-closed? port) (close-port port))
               (when (file-exists? temp) (delete-file temp)))))))))
 
+(define forwarding-options
+  '(("args-gxp" . #\P)
+    ("args-gxpr" . #\R)
+    ("args-gxhre" . #\H)))
+
+(define (parse-options args)
+  "Collect options in reverse order, keeping each forwarded argument intact."
+  (define (collect key)
+    (lambda (option name value options)
+      (acons key value options)))
+  (define (prepare args)
+    ;; SRFI-37 requires the attached form for long options with values.
+    (match args
+      (("--" . _) args)
+      ((arg . rest)
+       (let ((name (or (and (string=? arg "--channels") "channels")
+                       (any (lambda (entry)
+                              (and (or (string=? arg (str "--" (car entry)))
+                                       (string=? arg (string #\- (cdr entry))))
+                                   (car entry)))
+                            forwarding-options))))
+         (if name
+             (match rest
+               ((value . tail)
+                (when (or (member value '("--" "--help" "--channels"))
+                          (string-prefix? "--channels=" value)
+                          (any (lambda (entry)
+                                 (let ((long (str "--" (car entry))))
+                                   (or (string=? value long)
+                                       (string-prefix? (str long "=") value)
+                                       (string=? value
+                                                 (string #\- (cdr entry))))))
+                               forwarding-options))
+                  (fail "~a requires a value; use --~a=VALUE to forward ~s"
+                        arg name value))
+                (cons (str "--" name "=" value) (prepare tail)))
+               (() (fail "~a requires a value" arg)))
+             (cons arg (prepare rest)))))
+      (() '())))
+  (catch 'misc-error
+    (lambda ()
+      (args-fold (prepare (cdr args))
+                 (cons* (option '("channels") #t #f (collect 'channels))
+                        (option '("help") #f #f
+                                (lambda (option name value options)
+                                  (acons 'help #t options)))
+                        (map (lambda (entry)
+                               (option (list (car entry) (cdr entry)) #t #f
+                                       (collect (string->symbol (car entry)))))
+                             forwarding-options))
+                 (lambda (option name value options)
+                   (fail "Unrecognized option ~s" name))
+                 (lambda (package options)
+                   (acons 'args-gxpr (str "--install=" package) options))
+                 '()))
+    (lambda (key procedure message arguments . rest)
+      (fail "~a" (apply format #f message arguments)))))
+
 (define-public (main args)
-  "Usage: guix-reconf [--channels=latest|pinned] [PACKAGE ...]
+  "Usage: guix-reconf [OPTION ...] [PACKAGE ...]
 Reconfigure Guix Home and System.
   --channels=latest  Advance to the latest channels and record pins (default).
   --channels=pinned  Sync to the existing pins without editing channel files.
-  --help             Show this help."
-  (let* ((options (getopt-long args '((channels (value #t)) (help))))
-         (channels (option-ref options 'channels "latest"))
-         (edit-channels? (string=? channels "latest"))
-         (packages (option-ref options '() '()))
+  --args-gxp,   -P ARG  Pass one argument unchanged to gxp.
+  --args-gxpr,  -R ARG  Pass one argument unchanged to gxpr.
+  --args-gxhre, -H ARG  Pass one argument unchanged to gxhre.
+  --help             Show this help.
+Repeat a forwarding option for each argument. Use --args-gxpr=ARG (or the
+corresponding long option) for values that are themselves guix-reconf options.
+A positional PACKAGE is shorthand for --args-gxpr=--install=PACKAGE."
+  (let* ((options (parse-options args))
+         (channels (assq-ref options 'channels))
+         (edit-channels? (or (not channels) (string=? channels "latest")))
          (home (user-dtf "/guix/home/common/home-channels.scm"))
          (system (user-dtf "/guix/systems/common/syst-channels.scm"))
          (home-block #f))
-    (when (option-ref options 'help #f)
+    (define (forwarded key)
+      (filter-map (lambda (entry) (and (eq? (car entry) key) (cdr entry)))
+                  (reverse options)))
+    (when (assq-ref options 'help)
       (display (procedure-documentation main))
       (newline)
       (exit 0))
     (when (> (count (lambda (entry) (eq? (car entry) 'channels)) options) 1)
       (fail "Specify --channels only once"))
-    (unless (member channels '("latest" "pinned"))
+    (unless (or edit-channels? (equal? channels "pinned"))
       (fail "Expected --channels=latest or --channels=pinned, got ~s"
             channels))
     (match
@@ -163,17 +233,15 @@ Reconfigure Guix Home and System.
                (lambda (_)
                  (when edit-channels?
                    (update-channels home "home-channels" '())))
-               (lambda (_) (run "gxp"))
-               (lambda (_)
-                 (apply run "gxpr"
-                        (map (partial str "--install=") packages)))
+               (lambda (_) (apply run "gxp" (forwarded 'args-gxp)))
+               (lambda (_) (apply run "gxpr" (forwarded 'args-gxpr)))
                (lambda (_)
                  (when edit-channels?
                    (with-described-channels "guix-describe"
                      (lambda (block)
                        (update-channels home "home-channels" block)
                        (set! home-block block)))))
-               (lambda (_) (run "gxhre"))
+               (lambda (_) (apply run "gxhre" (forwarded 'args-gxhre)))
                (lambda (_)
                  (when edit-channels?
                    (update-channels system "syst-channels"
