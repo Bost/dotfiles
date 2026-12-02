@@ -2776,14 +2776,10 @@ https://endlessparentheses.com/get-in-the-habit-of-using-sharp-quote.html"
              ("#"     . endless/sharp)
              ("s-\\"  . tw-elisp-toggle-reader-comment-current-sexp))
 
-  (bind-keys :map org-mode-map
-             ;; ~<menu>~ pressed twice
-             ("H-<menu>" . org-latex-export-to-pdf))
-
-  ;; (with-eval-after-load 'org-mode
-  ;;   (bind-keys :map org-mode-map
-  ;;              ;; ~<menu>~ pressed twice
-  ;;              ("H-<menu>" . org-latex-export-to-pdf)))
+  (with-eval-after-load 'org
+    (bind-keys :map org-mode-map
+               ;; ~<menu>~ pressed twice
+               ("H-<menu>" . org-latex-export-to-pdf)))
 
   (bind-keys :map prog-mode-map
              ;; M-/  M-x hippie-expand
