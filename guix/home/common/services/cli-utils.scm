@@ -483,6 +483,9 @@ a list of files to search through."
   (list
    ;; (list #:utility "gxx"  #:params "guix" #:verbose #t )
 
+   (list #:utility "guix-reconf" #:scm-file "guix-reconf"
+         #:desc "Reconfigure Guix Home and System")
+
    ;; verbose with colors
    (list #:utility "f"   #:params "fd --color=always"
          #:verbose #t
@@ -607,20 +610,15 @@ a list of files to search through."
 (testsymb 'rest-utils-definitions)
 
 (def* (basic-cli-utils-files)
-  ;; (call/cc (lambda (exit)))
-  ;; (format #t "~a Starting…\n" f)
-  ((comp
-    ;; (lambda (v) (format #t "~a done\n" f) v)
-    (partial
-     map
-     (comp
-      (partial apply service-file-utils)
-      (partial append (list #:fun 'cli-general-command
-                            #:exec-fun 'exec-foreground
-                            #:extra-modules '())))))
-   (append
-    ripgrep-utils-definition
-    rest-utils-definitions)))
+  (map (lambda (definition)
+         (if (memq #:scm-file definition)
+             (apply service-file-general definition)
+             (apply service-file-utils
+                    #:fun 'cli-general-command
+                    #:exec-fun 'exec-foreground
+                    #:extra-modules '()
+                    definition)))
+       (append ripgrep-utils-definition rest-utils-definitions)))
 (testsymb 'basic-cli-utils-files)
 
 (def (basic-cli-utils-background-files)

@@ -18,7 +18,7 @@
 (define*-public (user-dotf #:rest args) (apply str dotf args))
 
 (define-public dtf (user-dev "/dotfiles"))
-(define* (user-dtf #:rest args) (apply str dtf args))
+(define*-public (user-dtf #:rest args) (apply str dtf args))
 
 (define-public dtfg (user-dev "/dotfiles/guix"))
 (define* (user-dtfg #:rest args) (apply str dtfg args))
