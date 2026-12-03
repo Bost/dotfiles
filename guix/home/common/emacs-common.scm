@@ -248,8 +248,8 @@ Examples:
          (args (remove-all-elements args elements))
 
          (monad (if gx-dry-run
-                    compose-commands-guix-shell-dry-run
-                    compose-commands-guix-shell))]
+                    compose-commands-dry-run
+                    compose-commands))]
     (if gx-dry-run
         (begin
           (format #t "~a monad: ~a\n" f monad)

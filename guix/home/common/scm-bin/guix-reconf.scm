@@ -228,7 +228,7 @@ A positional PACKAGE is shorthand for --args-gxpr=--install=PACKAGE."
       (fail "Expected --pins=advance or --pins=apply, got ~s"
             pins))
     (match
-        (with-monad compose-commands-guix-shell
+        (with-monad compose-commands
           (>>= (return '())
                (lambda (_)
                  (when edit-channels?
