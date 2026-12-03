@@ -1,7 +1,7 @@
 (define-module (scm-bin guix-reconf)
   #:use-module (bost common utils)
   #:use-module ((dotf fs-utils) #:select (user-dtf))
-  #:use-module ((bost common monad) #:select (guix-shell-command-failure))
+  #:use-module ((bost common monads) #:select (guix-shell-command-failure))
   #:use-module (guix monads)
   #:use-module (ice-9 format)
   #:use-module (ice-9 match)
