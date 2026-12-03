@@ -99,8 +99,8 @@ avoiding the \"importing module (guix config) from the host\" warning."
         (delete '(guix config) modules)))
 
 (define (program-modules modules)
-  "MODULES plus every (guix ...), (gnu ...), (bost ...) and (dotf ...) module
-they transitively use, with a fresh (guix config).
+  "MODULES and their Guix, bstx, dotfiles and guix-cli dependencies,
+with a fresh (guix config).
 Without the closure e.g. (bost common tests) -> (guix build utils) isn't
 imported and resolves only via the caller's GUILE_LOAD_PATH, which `sudo'
 clears:
@@ -112,6 +112,7 @@ clears:
     modules
     #:select? (lambda (module)
                 (or (member module modules)
+                    (equal? module '(scm-bin guix-cli))
                     (guix-module-name? module)
                     (memq (car module) '(bost dotf)))))))
 
@@ -706,6 +707,22 @@ a list of files to search through."
   (map
    (partial apply service-file-general)
    (list
+    (list #:utility "gx" #:desc "Run Guix")
+    (list #:utility "gxA" #:desc "List available Guix packages")
+    (list #:utility "gxb" #:desc "Build Guix packages")
+    (list #:utility "gxh" #:desc "Run Guix Home")
+    (list #:utility "gxhco" #:desc "Start a Guix Home container")
+    (list #:utility "gxhre" #:desc "Reconfigure Guix Home")
+    (list #:utility "gxhro" #:desc "Roll back Guix Home")
+    (list #:utility "gxi" #:desc "Install Guix packages")
+    (list #:utility "gxI" #:desc "List installed Guix packages")
+    (list #:utility "gxp" #:desc "Pull Guix Home channels")
+    (list #:utility "gxpr" #:desc "Apply Guix profile manifest")
+    (list #:utility "gxr" #:desc "Remove Guix packages")
+    (list #:utility "gxs" #:desc "Run Guix System")
+    (list #:utility "gxse" #:desc "Search Guix packages")
+    (list #:utility "gxu" #:desc "Upgrade Guix packages")
+
     (list #:utility "sgxsr"   #:desc "guix-pull-and-system-reconfigure")
     (list #:utility "extract" #:desc "extract-uncompress")
 
