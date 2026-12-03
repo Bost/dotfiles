@@ -1,5 +1,6 @@
 (define-module (scm-bin guix-describe)
-  #:use-module (scm-bin describe-commits) ; commit-block, run-command, print-lines
+  #:use-module (scm-bin describe-commits)
+  #:use-module (scm-bin guix-cli)
   #:use-module (bost common utils)
   #:use-module (srfi srfi-1)              ; fold-right
   #:use-module (ice-9 optargs)            ; define*
@@ -57,16 +58,8 @@ this stays a leaf module whose whole closure is pure Scheme."
 (main (list \"<ignored>\"))
 CLI args are ignored; prints the #:NAME-commit block for the channels reported
 by `guix describe --format=channels`."
-  ((comp
-    print-lines
-    (lambda (pairs) (commit-block (current-generation-date) pairs))
-    ;; peek
-    (lambda (lines) (describe->pairs #:args lines))
-    (lambda (argv)  (run-command #:args argv))
-    (lambda (_) '("guix" "describe" "--format=channels"))   ; ignore CLI args
-    cdr
-    ;; peek
-    )
-   args))
+  (let ((lines (capture-guix-output '("guix" "describe" "--format=channels"))))
+    (print-lines (commit-block (current-generation-date)
+                               (describe->pairs #:args lines)))))
 
 (module-evaluated)

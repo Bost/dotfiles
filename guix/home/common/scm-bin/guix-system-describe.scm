@@ -1,5 +1,6 @@
 (define-module (scm-bin guix-system-describe)
   #:use-module (scm-bin describe-commits)
+  #:use-module (scm-bin guix-cli)
   #:use-module (bost common utils)
   #:use-module (srfi srfi-1)     ; list-processing procedures
   #:use-module (srfi srfi-13)    ; string library
@@ -75,17 +76,10 @@ The lines must come from the C locale. See `format-date'."
 (main (list \"<ignored>\"))
 CLI args are ignored; prints the #:NAME-commit block for the running system's
 channels, as reported by `guix system describe'."
-  ((comp
-    print-lines
-    (lambda (lines) (commit-block (parse-generation-date #:args lines)
-                                  (parse-channels lines)))
-    ;; peek
-    (lambda (argv) (run-command #:args argv))
-    ;; ignore CLI args; LC_ALL=C for English and unlocalized labels
-    (lambda (_) '("env" "LC_ALL=C" "guix" "system" "describe"))
-    cdr
-    ;; peek
-    )
-   args))
+  ;; Use the C locale for the generation date.
+  (let ((lines (capture-guix-output '("env" "LC_ALL=C" "guix" "system"
+                                     "describe"))))
+    (print-lines (commit-block (parse-generation-date #:args lines)
+                               (parse-channels lines)))))
 
 (module-evaluated)

@@ -51,7 +51,7 @@
                              (lambda (name) (not (string-prefix? "." name)))))
         '())))
 
-(define (package-output argv)
+(define-public (capture-guix-output argv)
   "Return stdout lines from ARGV or exit with the command's status."
   (let* ((port (apply open-pipe* OPEN_READ argv))
          (lines (read-all-strings port))
@@ -65,7 +65,8 @@
   (let ((options (if (null? args)
                      (list (string-append option "="))
                      (cons (string-append option "=" (car args)) (cdr args))))
-        (profiles (append (package-output '("guix" "package" "--list-profiles"))
+        (profiles (append (capture-guix-output
+                           '("guix" "package" "--list-profiles"))
                           (list (string-append (getenv "HOME")
                                                "/.guix-home/profile")
                                 "/run/current-system/profile")
@@ -85,5 +86,5 @@
                        (string-trim-right version)
                        location))
               (_ (display line) (newline))))
-          (package-output argv))))
+          (capture-guix-output argv))))
      profiles)))
