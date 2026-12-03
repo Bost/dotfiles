@@ -2510,7 +2510,7 @@ an ellipsis at a cut-off end. The tabs are separated by vertical lines."
     "oc"  #'tw-cider-clear-compilation-highlights
     ;; "oc"  #'org-roam-capture
     ;; "of"  #'tw-switch-to-repl-start-figwheel
-    "oea" #'tw-find-patches-to-apply
+    "oea" #'tw-find-run-on-host
     "oec" #'tw-find-ai-conversation
     "oed" #'tw-find-dotf-spacemacs-develop
     "ogg" #'google-this
