@@ -154,7 +154,7 @@
     (match args
       (("--" . _) args)
       ((arg . rest)
-       (let ((name (or (and (string=? arg "--channels") "channels")
+       (let ((name (or (and (string=? arg "--pins") "pins")
                        (any (lambda (entry)
                               (and (or (string=? arg (str "--" (car entry)))
                                        (string=? arg (string #\- (cdr entry))))
@@ -163,8 +163,8 @@
          (if name
              (match rest
                ((value . tail)
-                (when (or (member value '("--" "--help" "--channels"))
-                          (string-prefix? "--channels=" value)
+                (when (or (member value '("--" "--help" "--pins"))
+                          (string-prefix? "--pins=" value)
                           (any (lambda (entry)
                                  (let ((long (str "--" (car entry))))
                                    (or (string=? value long)
@@ -181,7 +181,7 @@
   (catch 'misc-error
     (lambda ()
       (args-fold (prepare (cdr args))
-                 (cons* (option '("channels") #t #f (collect 'channels))
+                 (cons* (option '("pins") #t #f (collect 'pins))
                         (option '("help") #f #f
                                 (lambda (option name value options)
                                   (acons 'help #t options)))
@@ -200,8 +200,8 @@
 (define-public (main args)
   "Usage: guix-reconf [OPTION ...] [PACKAGE ...]
 Reconfigure Guix Home and System.
-  --channels=latest  Advance to the latest channels and record pins (default).
-  --channels=pinned  Sync to the existing pins without editing channel files.
+  --pins=advance  Advance to the latest channels and record pins (default).
+  --pins=apply    Sync to the existing pins without editing channel files.
   --args-gxp,   -P ARG  Pass one argument unchanged to gxp.
   --args-gxpr,  -R ARG  Pass one argument unchanged to gxpr.
   --args-gxhre, -H ARG  Pass one argument unchanged to gxhre.
@@ -210,8 +210,8 @@ Repeat a forwarding option for each argument. Use --args-gxpr=ARG (or the
 corresponding long option) for values that are themselves guix-reconf options.
 A positional PACKAGE is shorthand for --args-gxpr=--install=PACKAGE."
   (let* ((options (parse-options args))
-         (channels (assq-ref options 'channels))
-         (edit-channels? (or (not channels) (string=? channels "latest")))
+         (pins (assq-ref options 'pins))
+         (edit-channels? (or (not pins) (string=? pins "advance")))
          (home (user-dtf "/guix/home/common/home-channels.scm"))
          (system (user-dtf "/guix/systems/common/syst-channels.scm"))
          (home-block #f))
@@ -222,11 +222,11 @@ A positional PACKAGE is shorthand for --args-gxpr=--install=PACKAGE."
       (display (procedure-documentation main))
       (newline)
       (exit 0))
-    (when (> (count (lambda (entry) (eq? (car entry) 'channels)) options) 1)
-      (fail "Specify --channels only once"))
-    (unless (or edit-channels? (equal? channels "pinned"))
-      (fail "Expected --channels=latest or --channels=pinned, got ~s"
-            channels))
+    (when (> (count (lambda (entry) (eq? (car entry) 'pins)) options) 1)
+      (fail "Specify --pins only once"))
+    (unless (or edit-channels? (equal? pins "apply"))
+      (fail "Expected --pins=advance or --pins=apply, got ~s"
+            pins))
     (match
         (with-monad compose-commands-guix-shell
           (>>= (return '())
