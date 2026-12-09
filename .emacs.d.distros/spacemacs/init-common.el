@@ -2842,6 +2842,20 @@ https://endlessparentheses.com/get-in-the-habit-of-using-sharp-quote.html"
               (bind-keys :map debugger-mode-map
                          ("C-g" . debugger-quit))))
 
+  (defun my-geiser-connect-and-enter ()
+    "Enter the current module in Geiser, connecting if needed."
+    (interactive)
+    (require 'geiser-mode)
+    (let ((impl (or geiser-impl--implementation
+                    (geiser-repl--get-impl "Connect to Scheme implementation: "))))
+      (unless (geiser-repl--repl/impl impl)
+        ;; Geiser displays the REPL during connection. Enter from the source buffer.
+        (save-current-buffer
+          (geiser-connect impl
+                          (or (geiser-repl--host) geiser-repl-default-host)
+                          (or (geiser-repl--port) geiser-repl-default-port)))))
+    (geiser-mode-switch-to-repl-and-enter))
+
   (defun my-fn-kbind-scheme (keymap)
     (lambda ()
       (bind-keys :map keymap
@@ -2856,7 +2870,7 @@ https://endlessparentheses.com/get-in-the-habit-of-using-sharp-quote.html"
       ;; ~s-x~ Switch back and forth between the REPL and code buffer
       (cond
        ((equal keymap geiser-mode-map)
-        (bind-keys :map keymap ("s-x" . geiser-mode-switch-to-repl)))
+        (bind-keys :map keymap ("s-x" . my-geiser-connect-and-enter)))
        ((equal keymap geiser-repl-mode-map)
         (bind-keys :map keymap ("s-x" . geiser-guile-switch)))
        (t
