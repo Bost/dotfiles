@@ -104,18 +104,6 @@
 (module-evaluated)
 
 (home-channels
- ;; 3 November 2026 23:26
- ;; #:nonguix-commit       "63d83b22615e7a97a4fb0c3d9f6419e9a7fc4fe0"
- ;; #:bstx-commit          "d18c7b445ac9758da87cec10e32eff1cc8fbac31"
- ;; #:guix-ai-cloud-commit "6e8d113cf0e711dc32481a43f4876a43105c3b17"
- ;; #:guix-commit          "b7f6549b5026b5776141482f9e228c49f09b5569"
-
- ;; 9 November 2026 17:05
- ;; #:nonguix-commit       "775ff3118af3fc7fb77e2a50da970045f0680a0d"
- ;; #:bstx-commit          "d18c7b445ac9758da87cec10e32eff1cc8fbac31"
- ;; #:guix-ai-cloud-commit "6e8d113cf0e711dc32481a43f4876a43105c3b17"
- ;; #:guix-commit          "879a07a3f2c6a2198a98367ec1d1e8bc8d37db48"
-
  ;; 17 November 2026 14:28
  ;; #:nonguix-commit       "57b156aa003e2b6eacf979cac377e4b585bf3a19"
  ;; #:bstx-commit          "d18c7b445ac9758da87cec10e32eff1cc8fbac31"
@@ -177,10 +165,16 @@
  ;; #:guix-commit          "ee51a3fdc1cc768ec71172ecd488167a5f095181"
 
  ;; 7 December 2026 16:48
+ ;; #:nonguix-commit       "7dfd201545cf44b9ded61d04a2b3f27b768a39c4"
+ ;; #:bstx-commit          "ddd3efb61337377f3f9150e87ec683dadf2b2d04"
+ ;; #:guix-ai-cloud-commit "6e8d113cf0e711dc32481a43f4876a43105c3b17"
+ ;; #:guix-commit          "da72b1c1c9d2f3eae955bb0e4b3edfa400da66bb"
+
+ ;; 9 December 2026 19:59
  #:nonguix-commit       "7dfd201545cf44b9ded61d04a2b3f27b768a39c4"
  #:bstx-commit          "ddd3efb61337377f3f9150e87ec683dadf2b2d04"
  #:guix-ai-cloud-commit "6e8d113cf0e711dc32481a43f4876a43105c3b17"
- #:guix-commit          "da72b1c1c9d2f3eae955bb0e4b3edfa400da66bb"
+ #:guix-commit          "e1f873e50d75d6ca52076aae9d3d1bceb5edbc5b"
 
  #:use-local-checkout #f)
 
