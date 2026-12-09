@@ -90,9 +90,14 @@
  ;; #:guix-commit    "b79e740c8be882966bd0f28f3ca0bed50a14d27f"
 
  ;; 2 December 2026 22:11
- #:bstx-commit    "1d790710353d75dbc366e8ce79d6cd62e862985f"
- #:nonguix-commit "c34986e6b23c50844cf7153596322a1e89714640"
- #:guix-commit    "ee51a3fdc1cc768ec71172ecd488167a5f095181"
+ ;; #:bstx-commit    "1d790710353d75dbc366e8ce79d6cd62e862985f"
+ ;; #:nonguix-commit "c34986e6b23c50844cf7153596322a1e89714640"
+ ;; #:guix-commit    "ee51a3fdc1cc768ec71172ecd488167a5f095181"
+
+ ;; 7 December 2026 19:29
+ #:bstx-commit    "ddd3efb61337377f3f9150e87ec683dadf2b2d04"
+ #:nonguix-commit "7dfd201545cf44b9ded61d04a2b3f27b768a39c4"
+ #:guix-commit    "da72b1c1c9d2f3eae955bb0e4b3edfa400da66bb"
 
  #:use-local-checkout #f)
 
