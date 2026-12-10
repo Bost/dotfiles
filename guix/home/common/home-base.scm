@@ -337,7 +337,8 @@ interactive debugging, declare -p is usually the more convenient choice."
                    bin-dirpath
                    (claude-code-relative-path)
 
-                   ;; Needed only when `node' is installed. See home-all.scm
+                   ;; gxpr installs Node and its bundled npm in this profile.
+                   "/.guix-profile/bin"
                    "/.npm-packages/bin"
 
                    ;; rga: ripgrep, plus search in pdf, E-Books, Office
