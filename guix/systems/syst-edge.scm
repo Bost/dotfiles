@@ -293,9 +293,9 @@
       (menu-entries
        (list
         ;; sudo rg vmlinuz </path/to>/boot/grub/grub.cfg | head
-        (let [(linux-version "7.0.0-38")]
+        (let [(linux-version "7.3.0-15")]
           (menu-entry
-           (label "Ubuntu 26.04.1 LTS")
+           (label "Ubuntu 26.10")
            (linux (format #f "/boot/vmlinuz-~a-generic" linux-version))
            (linux-arguments
             '("root=UUID=c99384b9-1611-4318-a2d0-705e9b0c9007"
@@ -306,9 +306,9 @@
            (initrd (format #f "/boot/initrd.img-~a-generic" linux-version))))
 
         ;; sudo rg vmlinuz /run/media/bost/9025de3c-*/boot/grub/grub.cfg | head
-        (let [(linux-version "6.8.0-147")]
+        (let [(linux-version "6.8.0-155")]
           (menu-entry
-           (label "Linux Mint 22.2 Zara")
+           (label "Linux Mint 22.3 zena")
            (linux (format #f "/boot/vmlinuz-~a-generic" linux-version))
            (linux-arguments
             '("root=UUID=9025de3c-129b-46fe-bcde-4917d304e4ab"
