@@ -1812,6 +1812,10 @@ If you are unsure, try setting them in `dotspacemacs/user-config' first."
    ispell-dictionary "en_US"
    )
 
+  ;; Older Helm extensions still reference this option removed in Helm 4.0.7.
+  (with-eval-after-load 'helm-files
+    (defvar helm-files-save-history-extra-sources nil))
+
   ;; Make the emacs-packages installed by Guix visible to emacs (by prepending)
   (add-to-list 'package-directory-list
                "~/.guix-profile/share/emacs/site-lisp")
