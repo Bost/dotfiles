@@ -1,5 +1,6 @@
 format = """
 $time\
+${custom.host_emoji}\
 $username\
 $hostname\
 $directory\
@@ -36,6 +37,19 @@ read_only_style = "red"
 
 [character]
 disabled = true
+
+# One emoji per machine. Not on the Linux console (TERM=linux): its fonts have
+# no emoji
+[custom.host_emoji]
+command = '''case "$(uname --nodename)" in
+  ecke) printf 🏠 ;;
+  edge) printf 🦺 ;;
+  geek) printf 🦉 ;;
+  kalus) printf 🦔 ;;
+esac'''
+when = 'test "$TERM" != linux'
+shell = ["sh"]
+format = '$output '
 
 [custom.prompt_symbol]
 command = 'printf "%s" "$STARSHIP_PROMPT_SYMBOL"'
