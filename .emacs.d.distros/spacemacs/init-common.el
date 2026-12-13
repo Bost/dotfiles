@@ -2849,8 +2849,8 @@ https://endlessparentheses.com/get-in-the-habit-of-using-sharp-quote.html"
     (let ((impl (or geiser-impl--implementation
                     (geiser-repl--get-impl "Connect to Scheme implementation: "))))
       (unless (geiser-repl--repl/impl impl)
-        ;; Geiser displays the REPL during connection. Enter from the source buffer.
-        (save-current-buffer
+        ;; Restore the source window before switching to the REPL below.
+        (save-window-excursion
           (geiser-connect impl
                           (or (geiser-repl--host) geiser-repl-default-host)
                           (or (geiser-repl--port) geiser-repl-default-port)))))
