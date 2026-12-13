@@ -95,6 +95,7 @@
     (host-name host-ecke)
     (users (syst-base:users-config (list
                                     "video"  ;; video devices, e.g. webcams
+                                    "kvm"    ;; qemu -enable-kvm as the user
                                     ;; "lp"     ;; control bluetooth devices
                                     )))
     (locale "fr_FR.utf8")
