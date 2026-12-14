@@ -30,6 +30,7 @@ guix home --allow-downgrades \
   #:use-module (services development-dirs)
   #:use-module (services cli-utils)
   #:use-module ((home-base) #:prefix home-base:)
+  #:use-module (dotf config packages kalus) ; kalus-home-packages
   #:use-module (gnu home)
   #:use-module (gnu packages)
   #:use-module (gnu services)
@@ -51,8 +52,10 @@ guix home --allow-downgrades \
 ;; See also $dotf/.bashrc.martin
 (def home-env
   (home-environment
-   ;; (packages ...) replaced by $dotf/guix/profile-manifest.scm
-   ;; (packages (home-packages-to-install))
+   ;; Unlike on the other machines, not via $dotf/guix/profile-manifest.scm:
+   ;; on kalus the home environment carries them, e.g. fzf and zoxide for
+   ;; config.fish.
+   (packages (kalus-home-packages))
    (services (home-base:home-env-services-base))))
 
 (module-evaluated)
