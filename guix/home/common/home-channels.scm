@@ -129,10 +129,16 @@
  ;; #:guix-commit          "e68ce1b5d6058164c5d8129dd73456d969ce2475"
 
  ;; 13 December 2026 20:13
- #:nonguix-commit       "7dfd201545cf44b9ded61d04a2b3f27b768a39c4"
- #:bstx-commit          "85e95d7e44561c5f507bd4d0938b2ccc7bb427b2"
+ ;; #:nonguix-commit       "7dfd201545cf44b9ded61d04a2b3f27b768a39c4"
+ ;; #:bstx-commit          "85e95d7e44561c5f507bd4d0938b2ccc7bb427b2"
+ ;; #:guix-ai-cloud-commit "6e8d113cf0e711dc32481a43f4876a43105c3b17"
+ ;; #:guix-commit          "2ec0b0aceb25af6cf96c443da8febd8b40c78918"
+
+ ;; 21 December 2026 00:41
+ #:nonguix-commit       "f543be9cee2a123b0e55357a87118ea30831e9c4"
+ #:bstx-commit          "ac26144e6ab9ce4691aca89dbc91ebd23b8b8c25"
  #:guix-ai-cloud-commit "6e8d113cf0e711dc32481a43f4876a43105c3b17"
- #:guix-commit          "2ec0b0aceb25af6cf96c443da8febd8b40c78918"
+ #:guix-commit          "6073a40eec387cda13bc90c2069ee55609d0de17"
 
  #:use-local-checkout #f)
 
