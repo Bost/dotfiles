@@ -1,6 +1,10 @@
 ;; -*- mode: emacs-lisp; lexical-binding: t -*-
 ;; Shared configuration loaded by the Guix and spgx init files.
 
+;; Emacs 31 warns when loading older Elisp without a lexical-binding cookie.
+(require 'warnings)
+(add-to-list 'warning-suppress-log-types '(files missing-lexbind-cookie))
+
 ;; Spacemacs uses this helper to set `dotspacemacs-configuration-layer-path'
 ;; before it loads the tweaks package. Define it here so layer discovery can
 ;; find the local layers.
