@@ -1,5 +1,6 @@
 (define-module (syst-kalus)
   #:use-module ((syst-base) #:prefix syst-base:)
+  #:use-module (kernel-utils)          ; append-to-default-kernel-arguments
   #:use-module (dotf settings)
   #:use-module (bost common utils)
   #:use-module (dotf memo)
@@ -29,6 +30,13 @@
      (keyboard-layout "us" "altgr-intl"))
     (host-name host-kalus)
     (users (syst-base:users-config))
+
+    ;; No wireless: the drivers of the built-in Intel WiFi/Bluetooth card
+    ;; (AX201) stay unloaded. Check after a reboot, both print nothing:
+    ;;   lsmod | grep --extended-regexp 'iwlwifi|btusb'
+    (kernel-arguments
+     (append-to-default-kernel-arguments
+      (list "modprobe.blacklist=iwlwifi,btusb")))
 
 ;;; Packages installed system-wide. Users can also install packages under their
 ;;; own account: use 'guix search KEYWORD' to search for packages and 'guix
