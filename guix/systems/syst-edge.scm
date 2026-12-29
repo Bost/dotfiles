@@ -272,11 +272,18 @@
             %default-authorized-guix-keys))))
 
         ;; GNOME Desktop Manager GDM: graphical user login, display servers
-        (gdm-service-type config => (gdm-configuration
-                                     (inherit config)
-                                     (auto-suspend? #f)
-;;; See the Warning above in the xvnc-configuration
-                                     (xdmcp? #t)))
+        (gdm-service-type
+         config =>
+         (gdm-configuration
+          (inherit config)
+          (auto-suspend? #f)
+          ;; No `-nolisten local' as on ecke: GDM starts Xorg via
+          ;; `xorg-wrapper', which ignores the xorg-configuration's
+          ;; server-arguments (only `xorg-start-command', e.g. for SDDM, uses
+          ;; them).
+
+          ;; See the warning above in the xvnc-configuration
+          (xdmcp? #t)))
         ;; (delete gdm-service-type)
         )))
 

@@ -8,8 +8,6 @@
 ** file & directory encryption
 ** key transfer
 
-* sgxsr: parameter -n --no-guix-pull: skip the `guix pull ...`
-
 * gxs
 ** syst-all: locales
 ** syst-ecke: Add sway / Wayland-specific settings
@@ -35,7 +33,6 @@
 ** search-notes: diacritic
 
 * guix-os: wip - no shared clipboard
-
 
 * Spacemacs
 ** ~C-s-;~ tw-toggle-comment-sexp-lines
