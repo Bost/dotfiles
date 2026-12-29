@@ -1977,6 +1977,15 @@ before packages are loaded."
       " \" M-s-<right> <home> # : <escape> f SPC r - <home> <left> <down>")))
   (global-set-key (kbd "<f6>") #'macro-format-guix-channels)
 
+  ;; The Helm layer has current-file commands for ag and grep.  Selecting
+  ;; rg or ack for this scope would pass an undefined command to Emacs.
+  (advice-add 'spacemacs/helm-file-smart-do-search :around
+              (defun my-helm-use-current-file-search-tools (search &rest args)
+                (let ((dotspacemacs-search-tools
+                       (seq-filter (lambda (tool) (member tool '("ag" "grep")))
+                                   dotspacemacs-search-tools)))
+                  (apply search args))))
+
   ;; M-<up>/M-<down> walk the search pattern history, like M-p/M-n, in the
   ;; SPC s ... searches. Plain <up>/<down> are taken: helm-map binds them to
   ;; helm-previous-line/helm-next-line, i.e. moving through the results.
