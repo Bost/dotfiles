@@ -65,9 +65,14 @@
  ;; #:guix-commit    "2ec0b0aceb25af6cf96c443da8febd8b40c78918"
 
  ;; 21 December 2026 01:04
+ ;; #:bstx-commit    "ac26144e6ab9ce4691aca89dbc91ebd23b8b8c25"
+ ;; #:nonguix-commit "f543be9cee2a123b0e55357a87118ea30831e9c4"
+ ;; #:guix-commit    "6073a40eec387cda13bc90c2069ee55609d0de17"
+
+ ;; Pending system reconfigure
  #:bstx-commit    "ac26144e6ab9ce4691aca89dbc91ebd23b8b8c25"
- #:nonguix-commit "f543be9cee2a123b0e55357a87118ea30831e9c4"
- #:guix-commit    "6073a40eec387cda13bc90c2069ee55609d0de17"
+ #:nonguix-commit "e4b244df8a576ded0add7850a84c8a796f2c3e5d"
+ #:guix-commit    "134ae756d87a68b2b3f2519024854cfdfdb2527a"
 
  #:use-local-checkout #f)
 
