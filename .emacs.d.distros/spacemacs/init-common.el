@@ -1832,12 +1832,6 @@ If you are unsure, try setting them in `dotspacemacs/user-config' first."
   (when (file-exists-p custom-file)
     (load custom-file)) ;; `custom-file' is not auto-loaded
 
-  ;; With no arguments, the launcher passes ./ to emacsclient, including
-  ;; when it starts a fresh daemon. Open directories in Dired to prevent
-  ;; "*ERROR*: ~/ is a directory" when launched from the home directory.
-  (setq-default find-file-run-dired t)
-  (add-hook 'find-directory-functions #'dired-noselect 90)
-
   (add-to-list 'package-archives
                '("melpa-stable" . "https://stable.melpa.org/packages/"))
   (add-to-list 'package-pinned-packages '(telega . "melpa-stable"))
@@ -2065,8 +2059,8 @@ before packages are loaded."
    ;; See https://emacs.stackexchange.com/q/22283 and
    ;; `ls-lisp-use-insert-directory-program', `ls-lisp-dirs-first'
    ;; ls -la: -a - show hidden files
-   dired-listing-switches "--group-directories-first --dereference -al"
-   ;; dired-listing-switches "--group-directories-first -al"
+   ;; List symlinks themselves so dangling targets do not trigger *ls error*.
+   dired-listing-switches "--group-directories-first -al"
 
    ;; none of these works; not even in the `dotspacemacs/user-init'
    ;; has to be set as `custom-set-variables'

@@ -172,7 +172,11 @@ Examples:
                      (append
                       client-cmd
                       (list "--reuse-frame" "--no-wait")
-                      (if (null? filtered-args) '("./") filtered-args))))
+                      (if (null? filtered-args)
+                          ;; Visit the client directory directly in Dired to
+                          ;; avoid the "is a directory" file-opening error.
+                          '("--suppress-output" "--eval" "'(dired default-directory)'")
+                          filtered-args))))
                   ;; (lambda (v) (format #t "~a 1. ~a\n" f v) v)
                   (partial equal? client-cmd)
                   ;; (lambda (v) (format #t "~a 0. ~a\n" f v) v)
